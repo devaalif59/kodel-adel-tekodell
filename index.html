@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Kamera Adel Kodel</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #222;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            position: relative;
+            border: 5px solid #ff4757;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        h1 {
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+        video {
+            background-color: #000;
+            display: block;
+        }
+        #snap {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Adel Kodel 😡💢</h1>
+
+    <div class="container">
+        <video id="video" width="640" height="480" autoplay></video>
+    </div>
+
+    <button id="snap">Buka Kamera</button>
+
+    <script>
+        const video = document.getElementById('video');
+        const button = document.getElementById('snap');
+
+        button.addEventListener('click', async () => {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                video.srcObject = stream;
+            } catch (err) {
+                alert("Waduh, kameranya nggak mau kebuka: " + err);
+            }
+        });
+    </script>
+</body>
+</html>
